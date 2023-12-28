@@ -273,3 +273,4 @@ The alerts endpoint includes the following sub-endpoints and methods:
        ```
        Internal Server Error
        ```
+### `/upload` Endpoint
