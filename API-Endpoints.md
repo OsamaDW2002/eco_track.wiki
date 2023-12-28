@@ -292,13 +292,15 @@ The alerts endpoint includes the following sub-endpoints and methods:
        
        - If the operation passed successfully, the response will be similar to this:
          ```json
-         {
+         [
+          {
            "name": "String",
            "type": "String",
            "value": "String",
            "trigger": "String",
            "operation": "String"
          }
+         ]
          ```
 -`GET /alerts/get/:name - Get specific the alert by its name`
    - Responses:
@@ -317,19 +319,19 @@ The alerts endpoint includes the following sub-endpoints and methods:
            "operation": "String"
          }
          ```  
-### `/upload` Endpoint
+### `/uploads` Endpoint
 #### Authentication Requirement:
 All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
 
 The upload endpoint includes the following sub-endpoints and methods:
-- `POST upload/data` - uploading new data
+- `POST /data` - uploading new data
   - Request Body:
      ```json
         {
            "value": "String",
            "type": "String",
            "notes": "String",
-           "collectionDate": "String"
+           "collection_date": "String"
         }
      ```
   - Responses:
@@ -354,7 +356,7 @@ The upload endpoint includes the following sub-endpoints and methods:
           "value": "50",
           "type": "Tree count",
           "notes": "WILDFIRE",
-          "collectionDate": "17112002",
+          "collection_date": "17112002",
           "concern": "forest fires",
           "source": "sohaib.arafat@outlook.com"
         }
@@ -393,12 +395,12 @@ The upload endpoint includes the following sub-endpoints and methods:
           "value": "50",
           "type": "Tree count",
           "notes": "WILDFIRE",
-          "collectionDate": "17112002",
+          "collection_date": "17112002",
           "concern": "forest fires",
           "source": "sohaib.arafat@outlook.com"
         }
        ```
-       - If the concern are'nt found (for example concern = forest water), the response will be:
+       - If the concern aren't found (for example concern = forest water), the response will be:
        ```
        No data found for the specified concern
        ```
@@ -410,16 +412,14 @@ The upload endpoint includes the following sub-endpoints and methods:
        ```
        Internal Server Error
        ```
-- `POST upload/report` - uploading new report
+- `POST /reports` - uploading new report
   - Request Body:
      ```json
         {
-           "type": "String",
-           "concern": "String",
-           "owner": "String",
            "location": "String",
            "title": "String",
-           "value": "String(optional)"
+           "text": "String",
+           "issue_date": "String",
         }
      ```
   - Responses:
@@ -439,14 +439,14 @@ The upload endpoint includes the following sub-endpoints and methods:
       ```
       Internal Server Error
       ```
-- `DELETE /report/:title` - delete a specific reportby it's concern
+- `DELETE /reports/:title` - delete a specific report by it's concern
   - Responses:
      
       - If the input parameter is null , the response will be:
         ```
         Invalid data
         ```
-      - If the title are'nt found (for example title = forest fire2 report), the response will be:
+      - If the title aren't found (for example title = forest fire2 report), the response will be:
         ```
         No such report or you don't own this report
         ``` 
@@ -458,14 +458,13 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         Internal Server Error
         ```
-- `PATCH /report` - update a specific report by it's concern
+- `PATCH /reports` - update a specific report by it's title
   - Request Body:
      ```json
         {
-           "oldTitle": "String",
-           "newTitle": "String",
-           "newText": "String",
-           "data": "String"
+           "old_title": "String",
+           "new_title": "String",
+           "new_text": "String",
         }
      ```
 
@@ -473,9 +472,9 @@ The upload endpoint includes the following sub-endpoints and methods:
      
       - If the old title parameter is null or all of new title , new text and data are null, the response will be:
         ```
-        Invalid Data. Please provide both oldTitle and at least one of newTitle, newText, or data to update.
+        Invalid Data. Please provide both old_title and at least one of new_title, new_text, or data to update.
         ```
-      - If the old title are'nt found (for example old title = forest fire2 report), the response will be:
+      - If the old title aren't found (for example old title = forest fire2 report), the response will be:
         ```
         Report not found or you are not authorized to update this report
         ``` 
@@ -483,7 +482,7 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         Title already exists for another user. Choose a different title. 
         ```
-      - If updated report with the new title (for example new title = Hurricanes) passed suceccfully, the response will be:
+      - If updated report with the new title (for example new title = Hurricanes) passed successfully, the response will be:
         ```
         Report updated successfully
         ```
@@ -491,17 +490,17 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         Internal Server Error
         ```
-- `GET upload/report` - get all reports
+- `GET  /reports` - get all reports
   - Responses:
  
-     - If the process passed successfly , the response will be similar to this format:
+     - If the process passed success fly , the response will be similar to this format:
      ```json
         {
            "title": "String",
            "text": "String",
            "author": "String",
            "location": "String",
-           "issuedate": "String",
+           "issue_date": "String",
            "concern": "String" 
         }
      ```
@@ -509,17 +508,17 @@ The upload endpoint includes the following sub-endpoints and methods:
        ```
        Internal Server Error
        ```
-- `GET /report/:title` - get a specific report by it's title
+- `GET /reports/:title` - get a specific report by it's title
   - Responses:
      
-     - If the process passed successfly (for example title = forest fire report), the response will be similar to this format:
+     - If the process passed successfully (for example title = forest fire report), the response will be similar to this format:
       ```json
           {
             "title": "1",
             "text": "report feature",
-            "author": "osama",
+            "author": "osama@gmail.com",
             "location": "balata",
-            "issuedate": "2023-12-27T19:16:43",
+            "issue_date": "2023-12-27T19:16:43",
             "concern": "forest fire" 
          }
      ```
@@ -528,7 +527,7 @@ The upload endpoint includes the following sub-endpoints and methods:
        ```
        Error fetching specific report
        ```
-- `GET /report/concern/:concern` - get a specific report by it's concern
+- `GET /reports/concern/:concern` - get all reports related to concern
   - Responses:
      - If the input parameter is null , the response will be:
         ```
@@ -538,16 +537,18 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         No reports found for the specified concern
         ```
-     - If the process passed successfly (for example concern= forest fire ), the response will be similar to this format:
+     - If the process passed success fly (for example concern= forest fire ), the response will be similar to this format:
       ```json
-          {
+       [ 
+         {
             "title": "1",
             "text": "report feature",
-            "author": "osama",
+            "author": "osama@gmail",
             "location": "balata",
-            "issuedate": "2023-12-27T19:16:43",
+            "issue_date": "2023-12-27T19:16:43",
             "concern": "forest fire" 
          }
+       ]
      ```
          
      - If there is an internal server error, the response will be:
@@ -556,20 +557,7 @@ The upload endpoint includes the following sub-endpoints and methods:
        ```
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-- `POST upload/resource` - uploading new resource
+- `POST /resources` - uploading new resource
   - Request Body:
      ```json
         {
@@ -579,7 +567,7 @@ The upload endpoint includes the following sub-endpoints and methods:
      ```
   - Responses:
    
-    - If the url was exist , the response will be :
+    - If the URL was exist , the response will be :
       ```
       URL already exists
       ``` 
@@ -591,7 +579,7 @@ The upload endpoint includes the following sub-endpoints and methods:
       ```
       Internal Server Error
       ```
-- `DELETE /resource/:name` - delete a specific resource by it's name
+- `DELETE /resources/:name` - delete a specific resource by it's name
   - Responses:
      
       - If the input parameter is null , the response will be:
@@ -610,7 +598,7 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         Internal Server Error
         ```
-- `PATCH /report` - update a specific report by it's concern
+- `PATCH /resources` - update a specific report by it's concern
   - Request Body:
      ```json
         {
@@ -636,9 +624,9 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
       - If updated report with the new URL(for example url= http://forest_fire_in_nablus.php) are found, the response will be:
         ```
-        Resource with the new url already exists!
+        Resource with the new URL already exists!
         ```
-      - If updated report with the new URL (for example new url =http://forest_fire_in_jenin.php) passed suceccfully, the response will be:
+      - If updated report with the new URL (for example new URL=http://forest_fire_in_jenin.php) passed successfully, the response will be:
         ```
         Updated resource with URL 
         ```
@@ -646,17 +634,17 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         Internal Server Error
         ```
-- `GET upload/resources` - get all resources
+- `GET /resources` - get all resources
   - Responses:
  
-     - If the process passed successfly , the response will be similar to this format:
+     - If the process passed successfully , the response will be similar to this format:
      ```json
         {
-           "name": "String",
-           "url": "String",
-           "source": "String",
-           "concern": "String" 
-        }
+           "name": "forest fire in Nablus by Mohammed",
+           "url": "http://http://forest_fire_in_nablus.php",
+           "source": "sohaib@gmail.com",
+           "concern: "forest fire"
+        } 
      ```
      - If there is an internal server error, the response will be:
        ```
@@ -667,37 +655,73 @@ The upload endpoint includes the following sub-endpoints and methods:
      
      - If the process passed successfly (for example name = forest fire in nablus by mohammed kittanih), the response will be similar to this format:
       ```json
-          {
-            "name": "foerst fire in nablus by mohammed kittanih",
+          [
+           {
+            "name": "forest fire in Nablus by Mohammed",
             "url": "http://http://forest_fire_in_nablus.php",
             "source": "osama",
-            "concern": "forest fire"
-         }
+            "concern": "forest fire"  
+           }
+          ]
      ```
     
      - If there is an internal server error, the response will be:
        ```
        Internal Server Error
        ```
-- `GET /resources/concern/:concern` - get a specific resource by it's concern
+###### The text and location search is only applicable to data and reports
+
+-  `GET /search/reports?text=text&location=location` - get all reports related to search text or location
   - Responses:
-     - If the input parameter is null , the response will be:
+     - If the query parameters are null , the response will be:
         ```
         Invalid data
         ```
-     - If no resource match with the concern , the response will be:
+     - If no report match with the query, the response will be:
         ```
-        No resources found for the specified concern
+        No reports found for the query
         ```
-     - If the process passed successfly (for example concern= forest fire ), the response will be similar to this format:
+     - If the process passed success fly (for example text= forest fire & location= balata), the response will be similar to this format:
       ```json
-          {
-            "name": "foerst fire in nablus by mohammed kittanih",
-            "url": "http://http://forest_fire_in_nablus.php",
-            "source": "osama",
-            "concern": "forest fire"
-          }
-      ```
+       [ 
+         {
+            "title": "1",
+            "text": "report text",
+            "author": "osama@gmail",
+            "location": "balata",
+            "issue_date": "2023-12-27T19:16:43",
+            "concern": "forest fire" 
+         }
+       ]
+     ```
+         
+     - If there is an internal server error, the response will be:
+       ```
+       Internal server error
+       ```
+-  `GET /search/data?text=text&location=location` - get all data related to search text or location
+  - Responses:
+     - If the query parameters are null , the response will be:
+        ```
+        Invalid data
+        ```
+     - If no data match with the query, the response will be:
+        ```
+        No data found for the query
+        ```
+     - If the process passed success fly (for example text= tree loss & location= balata), the response will be similar to this format:
+      ```json
+       [ 
+         {
+            "type": "Deforestation index",
+            "value": "0.32 trees/hour",
+            "source": "osama@gmail",
+            "location": "balata",
+            "collection_date": "2023-12-27T19:16:43",
+            "concern": "Deforestation" 
+         }
+       ]
+     ```
          
      - If there is an internal server error, the response will be:
        ```
