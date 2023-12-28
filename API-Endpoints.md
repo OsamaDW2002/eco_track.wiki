@@ -341,7 +341,7 @@ The upload endpoint includes the following sub-endpoints and methods:
       ```
     - If the upload process is successfully completed, the response will be as follows:
       ```
-      Data uploaded under concern forest fires. 
+      Data uploaded under concern "concern". 
       ```
     - If there is an internal server error, the response will be:
       ```
@@ -718,6 +718,7 @@ The upload endpoint includes the following sub-endpoints and methods:
             "source": "osama@gmail",
             "location": "balata",
             "collection_date": "2023-12-27T19:16:43",
+            "notes":"3 days index",
             "concern": "Deforestation" 
          }
        ]
