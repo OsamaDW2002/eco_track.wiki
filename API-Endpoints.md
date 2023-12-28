@@ -273,6 +273,20 @@ The alerts endpoint includes the following sub-endpoints and methods:
        ```
        Internal Server Error
        ```
+-`DeELETE /alerts/:name - Delete an alert by its name`
+  - Responses:
+    - If the input parameter is null , the response will be :
+      ```
+      Invalid Data 
+      ``` 
+    - If no alert has the parameter name input , the response will be :
+      ```
+      No such alert or you have not set this alert
+      ```
+    - If the operation passed successfully , the response will be: 
+      ```
+      Removed alert "alertName" 
+      ```  
 ### `/upload` Endpoint
 #### Authentication Requirement:
 All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
