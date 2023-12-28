@@ -709,7 +709,7 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         No data found for the query
         ```
-     - If the process passed success fly (for example text= tree loss & location= balata), the response will be similar to this format:
+     - If the process passed success fly (for example text= tree loss & location= Balata), the response will be similar to this format:
       ```json
        [ 
          {
