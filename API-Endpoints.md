@@ -299,6 +299,23 @@ The alerts endpoint includes the following sub-endpoints and methods:
            "trigger": "String",
            "operation": "String"
          }
+         ```
+-`GET /alerts/get/:name - Get specific the alert by its name`
+   - Responses:
+       
+       - If no such results, the response will be:
+         ```
+         No Such Alert
+         ```    
+       - If the operation passed successfully, the response will be similar to this:
+         ```json
+         {
+           "name": "String",
+           "type": "String",
+           "value": "String",
+           "trigger": "String",
+           "operation": "String"
+         }
          ```  
 ### `/upload` Endpoint
 #### Authentication Requirement:
