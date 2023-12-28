@@ -447,3 +447,66 @@ The upload endpoint includes the following sub-endpoints and methods:
         ```
         Internal Server Error
         ```
+- `GET upload/report` - get all reports
+  - Responses:
+ 
+     - If the process passed successfly , the response will be similar to this format:
+     ```json
+        {
+           "title": "String",
+           "text": "String",
+           "author": "String",
+           "location": "String",
+           "issuedate": "String",
+           "concern": "String" 
+        }
+     ```
+     - If there is an internal server error, the response will be:
+       ```
+       Internal Server Error
+       ```
+- `GET /report/:title` - get a specific report by it's title
+  - Responses:
+     
+     - If the process passed successfly (for example title = forest fire report), the response will be similar to this format:
+      ```json
+          {
+            "title": "1",
+            "text": "report feature",
+            "author": "osama",
+            "location": "balata",
+            "issuedate": "2023-12-27T19:16:43",
+            "concern": "forest fire" 
+         }
+     ```
+    
+     - If there is an internal server error, the response will be:
+       ```
+       Error fetching specific report
+       ```
+- `GET /report/concern/:concern` - get a specific report by it's concern
+  - Responses:
+     - If the input parameter is null , the response will be:
+        ```
+        Invalid data
+        ```
+     - If no report match with the concern , the response will be:
+        ```
+        No reports found for the specified concern
+        ```
+     - If the process passed successfly (for example concern= forest fire ), the response will be similar to this format:
+      ```json
+          {
+            "title": "1",
+            "text": "report feature",
+            "author": "osama",
+            "location": "balata",
+            "issuedate": "2023-12-27T19:16:43",
+            "concern": "forest fire" 
+         }
+     ```
+         
+     - If there is an internal server error, the response will be:
+       ```
+       Internal server error
+       ```
