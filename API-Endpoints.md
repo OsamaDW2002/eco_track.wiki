@@ -327,11 +327,11 @@ The upload endpoint includes the following sub-endpoints and methods:
 - `DELETE /data/:id` - delete a specific data by it's id
   - Responses:
      
-      -If the input parameter is null , the response will be:
+      - If the input parameter is null , the response will be:
        ```
        Invalid data
        ```
-      -If the id are'nt found (for example id = 98), the response will be:
+      - If the id are'nt found (for example id = 98), the response will be:
        ```
        No such data or you don't own this data
        ``` 
@@ -341,7 +341,8 @@ The upload endpoint includes the following sub-endpoints and methods:
        ```
 - `GET /data/concern/:concern` - get a specific data by it's concern
   - Responses:
-      - If data with the concern (for example concern = forest fires) are found, the response will be similar to this:
+      
+       - If data with the concern (for example concern = forest fires) are found, the response will be similar to this:
        ```
         {
           "id": "3",
@@ -352,16 +353,45 @@ The upload endpoint includes the following sub-endpoints and methods:
           "concern": "forest fires",
           "source": "sohaib.arafat@outlook.com"
         }
-      -If the concern are'nt found (for example concern = forest water), the response will be:
+       ```
+       - If the concern are'nt found (for example concern = forest water), the response will be:
        ```
        No data found for the specified concern
        ```
-     - If the input parameter is null , the response will be:
+       - If the input parameter is null , the response will be:
        ```
        Invalid data
        ```
-     - If there is an internal server error, the response will be:
+       - If there is an internal server error, the response will be:
        ```
        Internal Server Error
        ```
-
+- `POST upload/report` - uploading new report
+  - Request Body:
+     ```json
+        {
+           "type": "String",
+           "concern": "String",
+           "owner": "String",
+           "location": "String",
+           "title": "String",
+           "value": "String(optional)"
+        }
+     ```
+  - Responses:
+    - If any report input is null, the response will be:
+      ```
+      Invalid Data
+      ```
+    - If the report title was exist , the response will be :
+      ```
+      Report with the same title already exists
+      ``` 
+    - If the upload process is successfully completed, the response will be as follows:
+      ```
+      Report uploaded under owner Osama. 
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
