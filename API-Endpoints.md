@@ -510,3 +510,152 @@ The upload endpoint includes the following sub-endpoints and methods:
        ```
        Internal server error
        ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- `POST upload/resource` - uploading new resource
+  - Request Body:
+     ```json
+        {
+           "name": "String",
+           "url": "String"
+        }
+     ```
+  - Responses:
+   
+    - If the url was exist , the response will be :
+      ```
+      URL already exists
+      ``` 
+    - If the upload process is successfully completed, the response will be as follows:
+      ```
+      Uploaded resource forest fire in nablus by mohammed kittanih successfully
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+- `DELETE /resource/:name` - delete a specific resource by it's name
+  - Responses:
+     
+      - If the input parameter is null , the response will be:
+        ```
+        Invalid data
+        ```
+      - If the name is'nt found (for example name = forest fire in jericho), the response will be:
+        ```
+        No such resource or you don't own this resource
+        ``` 
+      - If data with the name(for example title = forest fire in nablus) are found, the response will be:
+        ```
+        Removed resource: forest fire in nablus
+        ```
+      - If there is an internal server error, the response will be:
+        ```
+        Internal Server Error
+        ```
+- `PATCH /report` - update a specific report by it's concern
+  - Request Body:
+     ```json
+        {
+           "currentUrl": "String",
+           "newName": "String",
+           "newUrl": "String"
+        }
+     ```
+
+  - Responses:
+     
+      - If the current URL parameter is null or all of new Name and URL are null, the response will be:
+        ```
+        Invalid Data.
+        ```
+      - If the old title are'nt found (for example old name= forest fire in jericho), the response will be:
+        ```
+        No such resource or you don't own this resource.
+        ``` 
+      - If updated report with the new name(for example name= forest fire in nablus) are found, the response will be:
+        ```
+        Resource with the new name already exists!
+        ```
+      - If updated report with the new URL(for example url= http://forest_fire_in_nablus.php) are found, the response will be:
+        ```
+        Resource with the new url already exists!
+        ```
+      - If updated report with the new URL (for example new url =http://forest_fire_in_jenin.php) passed suceccfully, the response will be:
+        ```
+        Updated resource with URL 
+        ```
+      - If there is an internal server error, the response will be:
+        ```
+        Internal Server Error
+        ```
+- `GET upload/resources` - get all resources
+  - Responses:
+ 
+     - If the process passed successfly , the response will be similar to this format:
+     ```json
+        {
+           "name": "String",
+           "url": "String",
+           "source": "String",
+           "concern": "String" 
+        }
+     ```
+     - If there is an internal server error, the response will be:
+       ```
+       Internal Server Error
+       ```
+- `GET /resources/:name` - get a specific report by it's name
+  - Responses:
+     
+     - If the process passed successfly (for example name = forest fire in nablus by mohammed kittanih), the response will be similar to this format:
+      ```json
+          {
+            "name": "foerst fire in nablus by mohammed kittanih",
+            "url": "http://http://forest_fire_in_nablus.php",
+            "source": "osama",
+            "concern": "forest fire"
+         }
+     ```
+    
+     - If there is an internal server error, the response will be:
+       ```
+       Internal Server Error
+       ```
+- `GET /resources/concern/:concern` - get a specific resource by it's concern
+  - Responses:
+     - If the input parameter is null , the response will be:
+        ```
+        Invalid data
+        ```
+     - If no resource match with the concern , the response will be:
+        ```
+        No resources found for the specified concern
+        ```
+     - If the process passed successfly (for example concern= forest fire ), the response will be similar to this format:
+      ```json
+          {
+            "name": "foerst fire in nablus by mohammed kittanih",
+            "url": "http://http://forest_fire_in_nablus.php",
+            "source": "osama",
+            "concern": "forest fire"
+          }
+      ```
+         
+     - If there is an internal server error, the response will be:
+       ```
+       Internal server error
+       ```
