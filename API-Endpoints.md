@@ -395,7 +395,7 @@ The upload endpoint includes the following sub-endpoints and methods:
       ```
       Internal Server Error
       ```
-- `DELETE /report/:title` - delete a specific data by it's id
+- `DELETE /report/:title` - delete a specific reportby it's concern
   - Responses:
      
       - If the input parameter is null , the response will be:
@@ -409,6 +409,39 @@ The upload endpoint includes the following sub-endpoints and methods:
       - If data with the title (for example title = forest fire) are found, the response will be:
         ```
         Removed report: forest fire 
+        ```
+      - If there is an internal server error, the response will be:
+        ```
+        Internal Server Error
+        ```
+- `PATCH /report` - update a specific report by it's concern
+  - Request Body:
+     ```json
+        {
+           "oldTitle": "String",
+           "newTitle": "String",
+           "newText": "String",
+           "data": "String"
+        }
+     ```
+
+  - Responses:
+     
+      - If the old title parameter is null or all of new title , new text and data are null, the response will be:
+        ```
+        Invalid Data. Please provide both oldTitle and at least one of newTitle, newText, or data to update.
+        ```
+      - If the old title are'nt found (for example old title = forest fire2 report), the response will be:
+        ```
+        Report not found or you are not authorized to update this report
+        ``` 
+      - If updated report with the new title (for example title = forest fire) are found, the response will be:
+        ```
+        Title already exists for another user. Choose a different title. 
+        ```
+      - If updated report with the new title (for example new title = Hurricanes) passed suceccfully, the response will be:
+        ```
+        Report updated successfully
         ```
       - If there is an internal server error, the response will be:
         ```
