@@ -274,3 +274,31 @@ The alerts endpoint includes the following sub-endpoints and methods:
        Internal Server Error
        ```
 ### `/upload` Endpoint
+#### Authentication Requirement:
+All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
+
+The upload endpoint includes the following sub-endpoints and methods:
+- `POST /data` - uploading new data
+  - Request Body:
+     ```json
+        {
+           "value": "String",
+           "type": "String",
+           "notes": "String",
+           "collectionDate": "String"
+        }
+     ```
+  - Responses:
+    - If any data input is null, the response will be:
+      ```
+      Invalid Data
+      ```
+    - If the upload process is successfully completed, the response will be as follows:
+      ```
+      Data uploaded.
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+
