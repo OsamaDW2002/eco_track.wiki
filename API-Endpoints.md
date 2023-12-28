@@ -395,3 +395,22 @@ The upload endpoint includes the following sub-endpoints and methods:
       ```
       Internal Server Error
       ```
+- `DELETE /report/:title` - delete a specific data by it's id
+  - Responses:
+     
+      - If the input parameter is null , the response will be:
+        ```
+        Invalid data
+        ```
+      - If the title are'nt found (for example title = forest fire2 report), the response will be:
+        ```
+        No such report or you don't own this report
+        ``` 
+      - If data with the title (for example title = forest fire) are found, the response will be:
+        ```
+        Removed report: forest fire 
+        ```
+      - If there is an internal server error, the response will be:
+        ```
+        Internal Server Error
+        ```
