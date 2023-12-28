@@ -62,7 +62,7 @@ The profile endpoint includes the following sub-endpoints and methods:
       "new_first_name": "String (Optional)",
       "new_last_name": "String (Optional)",
       "new_profession": "String (Optional)",
-      "new_concerns": ["String"] (Optional)
+      "new_concerns": ["String (Optional)"] 
     }
     ```
     - At least one field must be present in the request body.
@@ -643,7 +643,7 @@ The upload endpoint includes the following sub-endpoints and methods:
            "name": "forest fire in Nablus by Mohammed",
            "url": "http://http://forest_fire_in_nablus.php",
            "source": "sohaib@gmail.com",
-           "concern: "forest fire"
+           "concern": "forest fire"
         } 
      ```
      - If there is an internal server error, the response will be:
