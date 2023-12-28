@@ -9,7 +9,7 @@
 5. Search for data or reports based on:
    - The ID for the data or the title for the report
    - The location for the data or the report
-   - Get all data o reports that are related to a certain concern
+   - Get all data or reports that are related to a certain concern
    - Search a piece of data or report based on a search text (text search),returning all reports or data that has text with similar or 
      identical  meaning for the search prompt
 
