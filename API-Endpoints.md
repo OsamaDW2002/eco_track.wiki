@@ -273,7 +273,7 @@ The alerts endpoint includes the following sub-endpoints and methods:
        ```
        Internal Server Error
        ```
--`DeELETE /alerts/:name - Delete an alert by its name`
+-`DELETE /alerts/:name - Delete an alert by its name`
   - Responses:
     - If the input parameter is null , the response will be :
       ```
@@ -283,10 +283,23 @@ The alerts endpoint includes the following sub-endpoints and methods:
       ```
       No such alert or you have not set this alert
       ```
-    - If the operation passed successfully , the response will be: 
+    - If the operation passed successfully, the response will be: 
       ```
       Removed alert "alertName" 
       ```  
+-`GET /alerts/get- Get all the alerts`
+   - Responses:
+       
+       - If the operation passed successfully, the response will be similar to this:
+         ```json
+         {
+           "name": "String",
+           "type": "String",
+           "value": "String",
+           "trigger": "String",
+           "operation": "String"
+         }
+         ```  
 ### `/upload` Endpoint
 #### Authentication Requirement:
 All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
