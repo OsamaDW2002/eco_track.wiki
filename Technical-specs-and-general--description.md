@@ -1,4 +1,4 @@
-## The API has 4 major endpoints `/alerts`, `/profile`, `/uploads`, `/concerns`.
+## The API has 4 main endpoints `/alerts`, `/profile`, `/uploads`, `/concerns`.
 
 ### Which enables the users to:
 
