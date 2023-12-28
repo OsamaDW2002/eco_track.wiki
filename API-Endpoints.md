@@ -278,7 +278,7 @@ The alerts endpoint includes the following sub-endpoints and methods:
 All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
 
 The upload endpoint includes the following sub-endpoints and methods:
-- `POST /data` - uploading new data
+- `POST upload/data` - uploading new data
   - Request Body:
      ```json
         {
@@ -301,4 +301,41 @@ The upload endpoint includes the following sub-endpoints and methods:
       ```
       Internal Server Error
       ```
+- `GET /data/:id` - get a specific data by it's id
+  - Responses:
+     - If data with the id (for example id = 3) are found, the response will be similar to this:
+       ```
+        {
+          "id": "3",
+          "value": "50",
+          "type": "Tree count",
+          "notes": "WILDFIRE",
+          "collectionDate": "17112002",
+          "concern": "forest fires",
+          "source": "sohaib.arafat@outlook.com"
+        }
+
+       ```
+     - If no matching results , the response will be:
+       ```
+       No such data or you don't own this data
+       ```
+     - If there is an internal server error, the response will be:
+       ```
+       Internal Server Error
+       ```
+- `DELETE /data/:id` - delete a specific data by it's id
+  - Responses:
+     -If the id are'nt found (for example id = 98), the response will be:
+       ```
+       Invalid data
+       ```
+     - If the response result are null, the response will be:
+       ```
+       No such data or you don't own this data
+       ``` 
+     - If data with the id (for example id = 3) are found, the response will be:
+       ```
+       Removed data: 3 
+       ```
 
