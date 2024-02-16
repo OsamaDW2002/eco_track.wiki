@@ -24,7 +24,7 @@
 
 ### How does the API classify the uploads under their appropriate environmental concern?
 
-The NLP Matcher utilizes the RoBERTa Large model and is exposed through Flask. It matches a specific phrase with a set of other phrases and determines if any of the phrases match the meaning of the main input phrase. This API is used for text-based alerts and text search operations. More information about it can be found [here](https://github.com/sohaib-arafat/nlp_matcher). Additionally, the system allows users to add new concerns to the database only if they are not similar in meaning to other concerns, such as "Wildfire" and "Forest Fire" ([NLP Matcher](https://github.com/sohaib-arafat/nlp_matcher)).
+The NLP Matcher utilizes the RoBERTa Large model and is exposed through Flask. It matches a specific phrase with a set of other phrases and determines if any of the phrases match the meaning of the main input phrase. This API is used for text-based alerts, text search operations and data classification. More information about it can be found [here](https://github.com/sohaib-arafat/nlp_matcher). Additionally, the system allows users to add new concerns to the database only if they are not similar in meaning to other concerns, such as "Wildfire" and "Forest Fire" ([NLP Matcher](https://github.com/sohaib-arafat/nlp_matcher)).
 
 
 ### How do we handle user defined alerts?
